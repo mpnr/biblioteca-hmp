@@ -6,13 +6,7 @@
             <xs:element name="libro" minOccurs="0" maxOccurs="unbounded">
                 <xs:complexType>
                     <xs:sequence>
-                        <xs:element name="id">
-                            <xs:simpleType>
-                                <xs:restriction base="xs:string">
-                                    <xs:pattern value="[A-Z] {4}-[0-9] {4}" />
-                                </xs:restriction>
-                            </xs:simpleType>
-                        </xs:element>
+                      
                         <xs:element name="titulo" type="xs:string" />
                         <xs:element name="autor" type="xs:string" />
                         <xs:element name="año">
@@ -33,6 +27,13 @@
                         </xs:element>
                         <xs:element name="sinopsis" type="xs:string" />
                     </xs:sequence>
+                      <xs:attribute name="id" use="required">
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:pattern value="[0-9] {4}-[A-Z] {4}" />
+                                </xs:restriction>
+                            </xs:simpleType>
+                      </xs:attribute>
                 </xs:complexType>
             </xs:element>
         </xs:sequence>
